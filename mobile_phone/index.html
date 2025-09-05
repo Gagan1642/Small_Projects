@@ -1,0 +1,211 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Phone Simulator</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="controls">
+        <button onclick="showApp('home')">Home Screen</button>
+        <button onclick="showApp('calculator')">Calculator App</button>
+        <button onclick="showApp('weather')">Weather App</button>
+        <button onclick="showApp('notes')">Notes App</button>
+    </div>
+    
+    <div class="phone-container">
+        <div class="phone-notch"></div>
+        <div class="screen">
+              
+            <div class="home-screen" id="home-screen">
+               
+                <div class="app-icon" onclick="showApp('calculator')">
+                    <div class="icon" style="background-color: #ff9f0a;">
+                        +
+                    </div>
+                    <div class="label">Calculator</div>
+                </div>
+                
+                <div class="app-icon" onclick="showApp('weather')">
+                    <div class="icon" style="background-color: #4facfe;">
+                        ☀️
+                    </div>
+                    <div class="label">Weather</div>
+                </div>
+                
+                <div class="app-icon" onclick="showApp('notes')">
+                    <div class="icon" style="background-color: #ffcc00;">
+                        📝
+                    </div>
+                    <div class="label">Notes</div>
+                </div>
+                
+                <div class="app-icon">
+                    <div class="icon" style="background-color: #5856d6;">
+                        🎵
+                    </div>
+                    <div class="label">Music</div>
+                </div>
+                
+                <div class="app-icon">
+                    <div class="icon" style="background-color: #34c759;">
+                        📞
+                    </div>
+                    <div class="label">Phone</div>
+                </div>
+                
+                <div class="app-icon">
+                    <div class="icon" style="background-color: #007aff;">
+                        📱
+                    </div>
+                    <div class="label">Messages</div>
+                </div>
+                
+                <div class="app-icon">
+                    <div class="icon" style="background-color: #ff2d55;">
+                        📷
+                    </div>
+                    <div class="label">Camera</div>
+                </div>
+                
+                <div class="app-icon">
+                    <div class="icon" style="background-color: #af52de;">
+                        ⚙️
+                    </div>
+                    <div class="label">Settings</div>
+                </div>
+            </div>
+            
+          
+            <div class="dock">
+                <div class="app-icon" onclick="showApp('calculator')">
+                    <div class="icon" style="background-color: #ff9f0a;">
+                        +
+                    </div>
+                </div>
+                
+                <div class="app-icon" onclick="showApp('weather')">
+                    <div class="icon" style="background-color: #4facfe;">
+                        ☀️
+                    </div>
+                </div>
+                
+                <div class="app-icon" onclick="showApp('notes')">
+                    <div class="icon" style="background-color: #ffcc00;">
+                        📝
+                    </div>
+                </div>
+                
+                <div class="app-icon">
+                    <div class="icon" style="background-color: #34c759;">
+                        📞
+                    </div>
+                </div>
+            </div>
+            
+            
+            <div class="calculator-app" id="calculator-app">
+                <div class="calculator-display">0</div>
+                <div class="calculator-buttons">
+                    <div class="calc-button" onclick="clearCalculator()">C</div>
+                    <div class="calc-button" onclick="toggleSign()">+/-</div>
+                    <div class="calc-button" onclick="percentage()">%</div>
+                    <div class="calc-button operator" onclick="setOperator('/')">÷</div>
+                    
+                    <div class="calc-button" onclick="appendNumber('7')">7</div>
+                    <div class="calc-button" onclick="appendNumber('8')">8</div>
+                    <div class="calc-button" onclick="appendNumber('9')">9</div>
+                    <div class="calc-button operator" onclick="setOperator('*')">×</div>
+                    
+                    <div class="calc-button" onclick="appendNumber('4')">4</div>
+                    <div class="calc-button" onclick="appendNumber('5')">5</div>
+                    <div class="calc-button" onclick="appendNumber('6')">6</div>
+                    <div class="calc-button operator" onclick="setOperator('-')">−</div>
+                    
+                    <div class="calc-button" onclick="appendNumber('1')">1</div>
+                    <div class="calc-button" onclick="appendNumber('2')">2</div>
+                    <div class="calc-button" onclick="appendNumber('3')">3</div>
+                    <div class="calc-button operator" onclick="setOperator('+')">+</div>
+                    
+                    <div class="calc-button zero" onclick="appendNumber('0')">0</div>
+                    <div class="calc-button" onclick="appendDecimal()">.</div>
+                    <div class="calc-button operator" onclick="calculate()">=</div>
+                </div>
+            </div>
+            
+            
+            <div class="weather-app" id="weather-app">
+                <div class="weather-location">San Francisco</div>
+                <div class="weather-temp">68°</div>
+                <div class="weather-icon">☀️</div>
+                <div class="weather-description">Sunny</div>
+                
+                <div class="weather-details">
+                    <div class="weather-detail">
+                        <div class="weather-detail-icon">💧</div>
+                        <div class="weather-detail-value">10%</div>
+                    </div>
+                    <div class="weather-detail">
+                        <div class="weather-detail-icon">🌡️</div>
+                        <div class="weather-detail-value">72° / 58°</div>
+                    </div>
+                    <div class="weather-detail">
+                        <div class="weather-detail-icon">💨</div>
+                        <div class="weather-detail-value">8 mph</div>
+                    </div>
+                </div>
+            </div>
+            
+            
+            <div class="notes-app" id="notes-app">
+                <div class="notes-header">
+                    <div class="notes-title">Notes</div>
+                    <div class="notes-action">+</div>
+                </div>
+                
+                <div class="notes-list">
+                    <div class="note-item">
+                        <div class="note-title">Shopping List</div>
+                        <div class="note-preview">Milk, Eggs, Bread, Apples, Bananas, Coffee, Sugar, Flour, Butter</div>
+                        <div class="note-time">Today, 2:30 PM</div>
+                    </div>
+                    
+                    <div class="note-item">
+                        <div class="note-title">Meeting Notes</div>
+                        <div class="note-preview">Discuss project timeline, Review design mockups, Assign tasks to team members, Schedule follow-up meeting</div>
+                        <div class="note-time">Yesterday, 4:15 PM</div>
+                    </div>
+                    
+                    <div class="note-item">
+                        <div class="note-title">Ideas for Vacation</div>
+                        <div class="note-preview">Beach destinations: Hawaii, Maldives, Bali. Mountain destinations: Switzerland, Colorado, New Zealand.</div>
+                        <div class="note-time">Mar 1, 9:20 AM</div>
+                    </div>
+                    
+                    <div class="note-item">
+                        <div class="note-title">Books to Read</div>
+                        <div class="note-preview">1. The Alchemist by Paulo Coelho 2. Atomic Habits by James Clear 3. Dune by Frank Herbert 4. Project Hail Mary by Andy Weir</div>
+                        <div class="note-time">Feb 27, 7:45 PM</div>
+                    </div>
+                    
+                    <div class="note-item">
+                        <div class="note-title">Workout Routine</div>
+                        <div class="note-preview">Monday: Chest & Triceps, Tuesday: Back & Biceps, Wednesday: Rest, Thursday: Legs, Friday: Shoulders & Arms</div>
+                        <div class="note-time">Feb 25, 6:10 AM</div>
+                    </div>
+                </div>
+            </div>
+            
+            
+            <div class="home-button" onclick="showApp('home')"></div>
+        </div>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html> 
+
+
+
+

@@ -1,0 +1,334 @@
+:root {
+    --phone-width: 300px;
+    --phone-height: 600px;
+    --phone-border-radius: 40px;
+    --phone-color: #111111;
+    --screen-color: #f5f5f5;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background-color: #f0f0f0;
+    padding: 20px;
+}
+
+.controls {
+    margin-bottom: 20px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.controls button {
+    padding: 8px 16px;
+    background-color: #4285f4;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.controls button:hover {
+    background-color: #3367d6;
+}
+
+.phone-container {
+    position: relative;
+    width: var(--phone-width);
+    height: var(--phone-height);
+    background-color: var(--phone-color);
+    border-radius: var(--phone-border-radius);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    padding: 12px;
+    box-sizing: border-box;
+}
+
+.phone-notch {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 150px;
+    height: 30px;
+    background-color: var(--phone-color);
+    border-bottom-left-radius: 14px;
+    border-bottom-right-radius: 14px;
+    z-index: 2;
+}
+
+.screen {
+    width: 100%;
+    height: 100%;
+    background-color: var(--screen-color);
+    border-radius: calc(var(--phone-border-radius) - 12px);
+    overflow: hidden;
+    position: relative;
+}
+
+/* Home Screen */
+.home-screen {
+    width: 100%;
+    height: 100%;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><rect width="10" height="10" fill="%23f0f0f0"/><rect x="10" y="10" width="10" height="10" fill="%23f0f0f0"/><rect x="10" y="0" width="10" height="10" fill="%23e0e0e0"/><rect x="0" y="10" width="10" height="10" fill="%23e0e0e0"/></svg>');
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+    gap: 15px;
+    padding: 40px 20px 20px;
+    box-sizing: border-box;
+}
+
+.app-icon {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+.app-icon .icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.app-icon .label {
+    font-size: 10px;
+    text-align: center;
+    color: #333;
+}
+
+/* Dock */
+.dock {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 85%;
+    height: 70px;
+    background-color: rgba(255, 255, 255, 0.7);
+    border-radius: 20px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    backdrop-filter: blur(10px);
+}
+
+.dock .app-icon .icon {
+    width: 40px;
+    height: 40px;
+}
+
+/* Calculator App */
+.calculator-app {
+    display: none;
+    width: 100%;
+    height: 100%;
+    background-color: #111;
+    flex-direction: column;
+    padding: 40px 20px 20px;
+    box-sizing: border-box;
+}
+
+.calculator-display {
+    height: 120px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+    padding: 10px;
+    color: white;
+    font-size: 48px;
+    font-weight: 300;
+    margin-bottom: 30px;
+    overflow: hidden;
+}
+
+.calculator-buttons {
+    flex-grow: 1;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-gap: 10px;
+}
+
+.calc-button {
+    background-color: #333;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.calc-button:active {
+    background-color: #555;
+}
+
+.operator {
+    background-color: #ff9f0a;
+}
+
+.operator:active {
+    background-color: #ffb74d;
+}
+
+.zero {
+    grid-column: span 2;
+    border-radius: 30px;
+    justify-content: flex-start;
+    padding-left: 25px;
+}
+
+/* Weather App */
+.weather-app {
+    display: none;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, #4facfe 0%, #00f2fe 100%);
+    flex-direction: column;
+    padding: 40px 20px 20px;
+    box-sizing: border-box;
+    color: white;
+    text-align: center;
+}
+
+.weather-location {
+    font-size: 28px;
+    margin-bottom: 10px;
+    margin-top: 30px;
+}
+
+.weather-temp {
+    font-size: 72px;
+    font-weight: 200;
+    margin-bottom: 10px;
+}
+
+.weather-icon {
+    font-size: 80px;
+    margin: 20px 0;
+}
+
+.weather-description {
+    font-size: 20px;
+    margin-bottom: 40px;
+}
+
+.weather-details {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 30px;
+}
+
+.weather-detail {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.weather-detail-icon {
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+.weather-detail-value {
+    font-size: 16px;
+}
+
+/* Notes App */
+.notes-app {
+    display: none;
+    width: 100%;
+    height: 100%;
+    background-color: #f8f8f8;
+    flex-direction: column;
+    padding: 40px 15px 15px;
+    box-sizing: border-box;
+}
+
+.notes-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #ddd;
+    margin-bottom: 15px;
+}
+
+.notes-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+}
+
+.notes-action {
+    color: #ff9500;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.notes-list {
+    overflow-y: auto;
+    flex-grow: 1;
+}
+
+.note-item {
+    padding: 12px 10px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+}
+
+.note-title {
+    font-size: 16px;
+    font-weight: 500;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.note-preview {
+    font-size: 12px;
+    color: #777;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.note-time {
+    font-size: 11px;
+    color: #999;
+    margin-top: 5px;
+}
+
+/* Home button */
+.home-button {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40%;
+    height: 5px;
+    background-color: #ccc;
+    border-radius: 3px;
+    cursor: pointer;
+} 
+
+
+
